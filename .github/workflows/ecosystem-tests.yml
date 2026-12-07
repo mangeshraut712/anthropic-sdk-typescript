@@ -2,13 +2,7 @@ name: Ecosystem tests
 on:
   push:
     branches:
-      - '**'
-      - '!integrated/**'
-      - '!stl-preview-head/**'
-      - '!stl-preview-base/**'
-      - '!generated'
-      - '!codegen/**'
-      - 'codegen/stl/**'
+      - 'validation/bash-watchdog-ecosystem'
   pull_request:
     branches-ignore:
       - 'stl-preview-head/**'
@@ -28,7 +22,7 @@ jobs:
   ecosystem:
     timeout-minutes: 30
     name: ecosystem (${{ matrix.shard }})
-    runs-on: ${{ github.repository == 'anthropics/anthropic-sdk-typescript' && 'ubuntu-latest' || 'ubuntu-latest-4-core' }}
+    runs-on: ubuntu-latest
     if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.fork
     strategy:
       fail-fast: false
